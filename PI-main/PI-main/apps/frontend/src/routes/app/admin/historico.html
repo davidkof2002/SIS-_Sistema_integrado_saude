@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>SIS - Histórico de Visitas</title>
+		<link href="/src/public/css/output.css" rel="stylesheet">
+	</head>
+	<body class="{{ body_classes }}">
+		{% include "components/header.html" %}
+		<div class="gradient-background"></div>
+		<div class="margin-header"></div>
+		{% include "components/app_nav.html" %}
+
+		<main class="px-4">
+			<section class="container mx-auto py-8">
+				<div class="flex items-end justify-between gap-4 flex-wrap mb-6">
+					<div>
+						<h1 class="text-3xl font-bold">Histórico de Visitas</h1>
+						<p class="text-muted-foreground">
+							Lista apenas das visitas aprovadas pelo administrador.
+						</p>
+					</div>
+				</div>
+
+				<div class="card bg-background p-4 md:p-6 space-y-4">
+					<div
+						class="flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between"
+					>
+						<form class="flex flex-col sm:flex-row gap-2 w-full lg:max-w-xl" method="get" action="/app/admin/historico">
+							<input
+								class="input-base"
+								name="search"
+								type="text"
+								placeholder="Pesquisar por nome, CPF ou paciente"
+								value="{{ search }}"
+							>
+							<button type="submit" class="button-primary">Buscar</button>
+						</form>
+					</div>
+
+					<div class="overflow-x-auto">
+						<table class="w-full min-w-190">
+							<thead>
+								<tr class="border-b text-left">
+									<th class="py-4 pr-4">Visitante</th>
+									<th class="py-4 pr-4">Paciente</th>
+									<th class="py-4 pr-4">Data da visita</th>
+									<th class="py-4 pr-4">Horário</th>
+									<th class="py-4 pr-4">Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for item in visits %}
+								<tr class="border-b align-top">
+									<td class="py-4 pr-4">
+										<p class="font-semibold">{{ item.visitor_name }}</p>
+										<p class="text-sm text-muted-foreground">CPF: {{ item.visitor_cpf }}</p>
+									</td>
+									<td class="py-4 pr-4">{{ item.patient_name }}</td>
+									<td class="py-4 pr-4">{{ to_br_datetime(item.visit_at).split(' as ')[0] }}</td>
+									<td class="py-4 pr-4">{{ to_br_datetime(item.visit_at).split(' as ')[1] if ' as ' in to_br_datetime(item.visit_at) else '-' }}</td>
+									<td class="py-4 pr-4"><span class="button-primary">Aprovada</span></td>
+								</tr>
+								{% else %}
+								<tr>
+									<td class="py-6 text-center text-muted-foreground" colspan="5">
+										Nenhuma visita aprovada encontrada.
+									</td>
+								</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		{% include "components/footer.html" %}
+		{% include "components/vlibras.html" %}
+</body>
+</html>

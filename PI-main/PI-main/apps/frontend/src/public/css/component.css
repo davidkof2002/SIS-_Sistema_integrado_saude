@@ -1,0 +1,57 @@
+/* ? Button */
+.button-primary,
+.button-outline,
+.button-foreground,
+.button-secondary,
+.button-ghost {
+	@apply px-4 md:px-6 cursor-pointer py-2.5 md:py-3 w-fit text-base md:text-lg font-bold transition-colors duration-200;
+}
+
+.button-primary,
+.button-outline,
+.button-foreground,
+.button-secondary,
+.button-ghost {
+	@apply border rounded-full;
+}
+
+.button-primary {
+	@apply bg-primary text-primary-foreground border-primary hover:bg-primary/90;
+}
+
+.button-outline {
+	@apply bg-transparent text-primary border-primary hover:bg-primary/10 border-2;
+}
+.button-foreground {
+	@apply bg-primary-foreground text-foreground border-primary-foreground hover:bg-primary-foreground/90;
+}
+.button-secondary {
+	@apply bg-secondary text-secondary-foreground border-secondary hover:bg-secondary/80;
+}
+
+.button-link {
+	@apply hover:underline text-sm md:text-base;
+}
+
+/* ? Input */
+.input-group {
+	@apply flex flex-col gap-2 w-full;
+}
+
+.input-label {
+	@apply text-sm font-bold;
+}
+
+.input-base {
+	@apply border-2 rounded-full w-full px-4 py-2 bg-background placeholder:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-black;
+}
+
+/* ? Card */
+
+.card {
+	@apply border rounded-lg px-4 md:px-8 py-5 md:py-6 text-card-foreground relative;
+}
+
+.table-row > td {
+	@apply border hover:bg-black/5 cursor-pointer h-20 p-2;
+}

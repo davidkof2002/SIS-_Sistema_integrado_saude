@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Gerenciamento de Visitas</title>
+		<link href="/src/public/css/output.css" rel="stylesheet">
+	</head>
+
+	<body class="{{ body_classes }}">
+		{% include "components/header.html" %}
+		<div class="gradient-background"></div>
+		<div class="margin-header"></div>
+		{% include "components/app_nav.html" %}
+
+		<main class="px-4">
+			<section>
+				<div class="container mx-auto py-10">
+					<h1 class="text-3xl md:text-4xl font-bold">Calendário de Visitas</h1>
+					<p>Escolha um paciente e o horário para solicitar sua visita.</p>
+				</div>
+			</section>
+
+			<section>
+				<div class="container mx-auto card space-y-2 bg-background">
+					<form class="grid grid-cols-1 md:grid-cols-3 gap-2" method="post" action="/api/visit-requests">
+						<input type="hidden" name="visitor_id" value="{{ visitor_id }}">
+						<select class="input-base" name="patient_id" required>
+							<option value="">Selecione o paciente</option>
+							{% for patient in patients %}
+							<option value="{{ patient.id }}">{{ patient.name }} - CPF {{ patient.cpf }}</option>
+							{% endfor %}
+						</select>
+						<input type="datetime-local" name="requested_visit_at" class="input-base" required>
+						<button type="submit" class="button-primary w-full justify-center md:w-fit">Solicitar visita</button>
+					</form>
+					<div class="card border border-primary/10 overflow-hidden">
+						<div class="px-4 py-3 border-b bg-accent/30">
+							<h2 class="text-lg font-semibold">Pacientes disponíveis</h2>
+							<p class="text-sm text-muted-foreground">Clique em "Selecionar" para preencher o paciente no formulário acima.</p>
+						</div>
+						<div class="overflow-auto max-h-112 md:h-120">
+							<table class="w-full text-sm min-w-175">
+								<thead class="bg-accent/50 sticky top-0 z-10">
+									<tr class="border-b text-left">
+										<th scope="col" class="px-4 py-3">Paciente</th>
+										<th scope="col" class="px-4 py-3">CPF</th>
+										<th scope="col" class="px-4 py-3">Contato</th>
+										<th scope="col" class="px-4 py-3">Status</th>
+										<th scope="col" class="px-4 py-3 text-right">Ação</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for patient in patients %}
+									<tr class="border-b even:bg-accent/10 hover:bg-primary/5 transition">
+										<th scope="row" class="px-4 py-3 font-semibold">{{ patient.name }}</th>
+										<td class="px-4 py-3 font-mono">{{ patient.cpf }}</td>
+										<td class="px-4 py-3">{{ patient.phone or '-' }}</td>
+										<td class="px-4 py-3">
+											<span class="text-blue-400">Apto para visita</span>
+										</td>
+										<td class="px-4 py-3 text-right">
+											<button
+												type="button"
+												class="button-primary"
+												onclick="document.querySelector('select[name=patient_id]').value='{{ patient.id }}';"
+											>
+												Selecionar
+											</button>
+										</td>
+									</tr>
+									{% else %}
+									<tr>
+										<td colspan="5" class="px-4 py-8 text-center text-muted-foreground">Nenhum paciente disponível no momento.</td>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		{% include "components/footer.html" %}
+		{% include "components/vlibras.html" %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+<header>
+	<div class="flex gap-2 md:gap-4 items-center flex-wrap">
+		<h1 class="text-xl md:text-2xl font-bold text-primary">SIS</h1>
+		<span class="hidden admin:block text-xs text-primary">Administrativo</span>
+		{% if request.path in ['/', '/home', '/about', '/login', '/cadastro'] %}
+		<a href="/home" class="button-primary">Início</a>
+		{% endif %}
+		<a href="/login" class="button-outline isOnline:hidden">Login</a>
+	</div>
+	<div class="flex gap-3 md:gap-4 items-center w-full sm:w-auto justify-end">
+		<a href="/about" class="button-link">Sobre Nós</a>
+		<a href="/logout" class="button-outline hidden isOnline:inline-flex">Sair</a>
+	</div>
+
+</header>

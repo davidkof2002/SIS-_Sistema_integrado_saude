@@ -1,0 +1,13 @@
+{
+  "name": "pi-sis",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "tailwind": "npx @tailwindcss/cli -i ./src/public/css/global.css -o ./src/public/css/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "tailwindcss": "^4.2.2"
+  }
+}

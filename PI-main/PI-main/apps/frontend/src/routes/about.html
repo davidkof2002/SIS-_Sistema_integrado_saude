@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Sobre nós</title>
+		<link href="/src/public/css/output.css" rel="stylesheet">
+	</head>
+	<body class="{{ body_classes }}">
+		{% include "components/header.html" %}
+		<div class="margin-header"></div>
+
+		<main>
+			<section
+				class="min-h-55 md:h-70 text-white bg-linear-to-b from-primary to-secondary flex items-center justify-center px-4 text-center"
+			>
+				<p class="text-3xl md:text-4xl font-bold">Sistema Integrado de Saúde</p>
+			</section>
+			<section
+				class="container px-4 mx-auto py-10 md:py-16 bg-background h-full text-base md:text-lg flex flex-col gap-8 items-center"
+			>
+				<img
+					src="/src/public/images/about_us.png"
+					alt="Medicos trabalhando juntos"
+					class="w-full max-w-87.5 h-auto"
+				>
+				<p class="text-pretty w-[90%]">
+					O SIS é um hospital dedicado ao cuidado integral da saúde, unindo
+					excelência médica, tecnologia moderna e atendimento humanizado.
+					Trabalhamos com uma equipe multidisciplinar qualificada, focada em
+					oferecer diagnósticos precisos, tratamentos eficazes e acompanhamento
+					contínuo. Nossa estrutura foi planejada para garantir segurança,
+					conforto e eficiência, sempre com ética, responsabilidade e respeito
+					às pessoas. No IntegraMed, cada paciente é cuidado de forma
+					individual, com atenção, confiança e compromisso com a qualidade de
+					vida.
+				</p>
+			</section>
+		</main>
+
+		{% include "components/footer.html" %}
+		{% include "components/vlibras.html" %}
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>SIS - Pré-cadastro</title>
+		<link href="/src/public/css/output.css" rel="stylesheet">
+	</head>
+	<body class="{{ body_classes }}">
+
+		<div class="gradient-background"></div>
+		<div class="margin-header"></div>
+
+		{% include "components/header.html" %}
+		<main class="flex items-center px-4">
+			<section
+				class="container mx-auto flex flex-col md:flex-row gap-8 flex-1 items-center py-10 md:py-20 justify-around"
+			>
+				<div class="card bg-primary w-full max-w-100">
+					<h2
+						class="text-xl font-bold py-4 px-8 top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 border rounded-full bg-background text-center absolute"
+					>
+						Pré cadastro
+					</h2>
+					<form class="space-y-4 text-white flex mt-8 flex-col items-center" method="post" action="/api/auth/cadastro">
+						<div class="input-group">
+							<label for="name">Nome:</label>
+							<input
+								type="text"
+								id="name"
+								name="name"
+								class="input-base"
+								placeholder="Digite seu nome"
+								required
+							>
+						</div>
+						<div class="input-group">
+							<label class="input-label" for="birth_date"
+								>Data de Nascimento:</label
+							>
+							<input class="input-base " type="date" id="birth_date" name="birth_date" required>
+						</div>
+						<div class="input-group">
+							<label class="input-label" for="cpf">CPF:</label>
+							<input
+								class="input-base"
+								type="text"
+								id="cpf"
+								name="cpf"
+								maxlength="11"
+								minlength="11"
+								pattern="\d{11}"
+								inputmode="numeric"
+								title="O CPF deve conter exatamente 11 números."
+								placeholder="000.000.000-00"
+								required
+							>
+						</div>
+						<div class="input-group">
+							<label class="input-label" for="phone">Telefone:</label>
+							<input
+								class="input-base"
+								type="tel"
+								id="phone"
+								name="phone"
+								placeholder="(00) 00000-0000"
+							>
+						</div>
+						<div class="input-group">
+							<label class="input-label" for="password">Senha:</label>
+							<input
+								type="password"
+								id="password"
+								name="password"
+								placeholder="*******"
+								maxlength="150"
+								class="input-base"
+								required
+							>
+						</div>
+						<button type="submit" class="button-foreground w-full justify-center">Cadastrar</button>
+					</form>
+				</div>
+
+				<img
+					src="/src/public/images/medico.png"
+					class="w-full h-auto max-w-180 max-md:hidden"
+					alt="Médico"
+				>
+			</section>
+		</main>
+
+		{% include "components/footer.html" %}
+		{% include "components/vlibras.html" %}
+</body>
+</html>

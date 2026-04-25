@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>SIS - Solicitações de Visitas</title>
+		<link href="/src/public/css/output.css" rel="stylesheet">
+	</head>
+	<body class="{{ body_classes }}">
+		{% include "components/header.html" %}
+		<div class="gradient-background"></div>
+		<div class="margin-header"></div>
+		{% include "components/app_nav.html" %}
+
+		<main class="px-4">
+			<section class="container mx-auto py-8">
+				<div class="flex items-end justify-between gap-4 flex-wrap mb-6">
+					<div>
+						<h1 class="text-3xl font-bold">Solicitações de Visitas</h1>
+						<p class="text-muted-foreground">
+							Aprove, recuse ou restrinja solicitações feitas pelos usuários.
+						</p>
+					</div>
+
+				</div>
+
+				<div class="card bg-background p-4 md:p-6 space-y-4">
+					<div
+						class="flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between"
+					>
+						<form class="flex flex-col sm:flex-row gap-2 w-full lg:max-w-xl" method="get" action="/app/admin/solicitacoes">
+							<input
+								class="input-base"
+								name="search"
+								type="text"
+								placeholder="Pesquisar por CPF, nome ou ala"
+								value="{{ search }}"
+							>
+							<button type="submit" class="button-primary">Buscar</button>
+						</form>
+						<div class="flex gap-2 flex-wrap text-sm">
+							<a href="/app/admin/solicitacoes" class="button-outline">Todas</a>
+							<a href="/app/admin/solicitacoes?status=Pending" class="button-outline">Pendente</a>
+							<a href="/app/admin/solicitacoes?status=Approved" class="button-primary">Aprovada</a>
+							<a href="/app/admin/solicitacoes?status=Restricted" class="button-primary">Restrita</a>
+						</div>
+					</div>
+
+					<div class="overflow-x-auto">
+						<table class="w-full min-w-190">
+							<thead>
+								<tr class="border-b text-left">
+									<th class="py-4 pr-4">Visitante</th>
+									<th class="py-4 pr-4">Paciente</th>
+									<th class="py-4 pr-4">Data/Horário</th>
+									<th class="py-4 pr-4">Solicitação</th>
+									<th class="py-4 pr-4">Ações</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for item in requests_data %}
+								<tr class="border-b align-top">
+									<td class="py-4 pr-4">
+										<p class="font-semibold">{{ item.visitor_name }}</p>
+										<p class="text-sm text-muted-foreground">CPF: {{ item.visitor_cpf }}</p>
+										<p class="text-sm text-muted-foreground">Contato: {{ item.visitor_phone or '-' }}</p>
+									</td>
+									<td class="py-4 pr-4">{{ item.patient_name }}</td>
+									<td class="py-4 pr-4">
+										{{ to_br_datetime(item.scheduled_visit_at or item.requested_visit_at) }}
+									</td>
+									<td class="py-4 pr-4">
+										{% if item.status == 'Approved' %}
+											<span class="text-green-400">Aprovada</span>
+										{% elif item.status == 'Restricted' %}
+											<span class="text-yellow-400">Restrita</span>
+										{% elif item.status == 'Rejected' %}
+											<span class="text-red-400">Recusada</span>
+										{% else %}
+											<span class="text-orange-400">Pendente</span>
+										{% endif %}
+									</td>
+									<td class="py-4 pr-4">
+										<form action="/admin/visit-requests/{{ item.id }}/decision" method="post" class="space-y-2">
+											<input type="hidden" name="admin_user_id" value="1">
+											<select class="input-base" name="patient_id" required>
+												{% for patient in patients %}
+												<option value="{{ patient.id }}" {% if patient.id == item.patient_id %}selected{% endif %}>{{ patient.name }}</option>
+												{% endfor %}
+											</select>
+											<input class="input-base" type="datetime-local" name="scheduled_visit_at" value="{{ (item.scheduled_visit_at or item.requested_visit_at)|replace(' ', 'T')|truncate(16, True, '') }}" required>
+											<input class="input-base" type="text" name="decision_notes" placeholder="Observação da decisão (opcional)">
+											<div class="flex flex-wrap gap-2">
+												<button type="submit" name="action" value="approve" class="button-primary">Aprovar</button>
+												<button type="submit" name="action" value="reject" class="button-outline">Recusar</button>
+												<button type="submit" name="action" value="restrict" class="button-outline">Restringir</button>
+											</div>
+										</form>
+									</td>
+								</tr>
+								{% else %}
+								<tr>
+									<td colspan="5" class="py-6 text-center text-muted-foreground">
+										Nenhuma solicitação encontrada.
+									</td>
+								</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		{% include "components/footer.html" %}
+		{% include "components/vlibras.html" %}
+</body>
+</html>
